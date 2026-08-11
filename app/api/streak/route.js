@@ -1,6 +1,5 @@
 import { getStreakStats } from '/lib/github.js';
-import cards from '/lib/cards.js';
-import { checkAllowed, cached, sendSvg } from '/lib/helpers.js';
+import { checkAllowed, cached, sendSvg, sendErrorSvg } from '/lib/helpers.js';
 
 export async function GET(request) {
   const url = new URL(request.url);
@@ -10,14 +9,14 @@ export async function GET(request) {
   if (!username) {
     const mod = await import('/lib/cards.js');
     const cardsModule = mod.default ?? mod;
-    return sendSvg(cardsModule.errorCard('username query param is required', 'Invalid Request', options));
+    return sendErrorSvg(cardsModule.errorCard('username query param is required', 'Invalid Request', options));
   }
 
   const allowed = checkAllowed(username);
   if (!allowed.ok) {
     const mod = await import('/lib/cards.js');
     const cardsModule = mod.default ?? mod;
-    return sendSvg(cardsModule.errorCard(allowed.message, 'Access Denied', options));
+    return sendErrorSvg(cardsModule.errorCard(allowed.message, 'Access Denied', options));
   }
 
   try {
@@ -28,6 +27,6 @@ export async function GET(request) {
   } catch (err) {
     const mod = await import('/lib/cards.js');
     const cardsModule = mod.default ?? mod;
-    return sendSvg(cardsModule.errorCard(err.message, 'Streak Error', options));
+    return sendErrorSvg(cardsModule.errorCard(err.message, 'Streak Error', options));
   }
 }
