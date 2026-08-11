@@ -37,7 +37,7 @@ const GALLERY_ITEMS = [
   { type: 'top-langs', theme: 'cyberpunk', style: 'sleek', title: 'Cyberpunk Sleek Languages' },
   { type: 'streak', theme: 'synthwave', style: 'classic', title: 'Synthwave Flame Streak' },
   { type: 'stats', theme: 'nord', style: 'cyber', title: 'Nord Cyber HUD' },
-  { type: 'pin', theme: 'emerald', style: 'modern', repo: 'notecreep', title: 'Emerald Pinned Repo' },
+  { type: 'pin', theme: 'emerald', style: 'modern', repo: 'GitStatsStudio', title: 'Emerald Pinned Repo' },
   { type: 'top-repos', theme: 'sunset', style: 'classic', title: 'Sunset Top Repositories' },
   { type: 'top-langs', theme: 'glass', style: 'modern', title: 'Frosted Glass Languages' },
   { type: 'stats', theme: 'light', style: 'minimal', title: 'Minimalist Light Theme' },
@@ -48,7 +48,7 @@ export default function Home() {
   const [cardType, setCardType] = useState('stats');
   const [theme, setTheme] = useState('dracula');
   const [style, setStyle] = useState('modern');
-  const [repo, setRepo] = useState('notecreep');
+  const [repo, setRepo] = useState('');
   const [limit, setLimit] = useState(5);
   const [hideBorder, setHideBorder] = useState(false);
   const [codeType, setCodeType] = useState('markdown');
