@@ -10,8 +10,13 @@
   },
   "dependencies": {
     "next": "^14.2.5",
+    "node-cache": "^5.1.2",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "node-cache": "^5.1.2"
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.4",
+    "postcss": "^8.5.26",
+    "tailwindcss": "^3.4.19"
   }
 }
