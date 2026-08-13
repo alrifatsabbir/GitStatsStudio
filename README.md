@@ -1,6 +1,6 @@
-# 📊 GitStats Studio — Self-Hosted GitHub README Stat Cards
+# 📊 GitStats Studio
 
-Transform your GitHub profile README with stunning, real-time SVG stat cards! Built with Next.js App Router for instant Vercel deployment with zero configuration.
+A self-hosted GitHub profile README card generator built with Next.js. It helps you create elegant, themeable SVG cards for stats, streaks, achievements, contribution graphs, pinned repos, and tech stacks for your profile README.
 
 ![GitStats Banner](https://img.shields.io/badge/GitStats-v2.0_Studio-38bdf8?style=for-the-badge&logo=github)
 ![Themes](https://img.shields.io/badge/Themes-10%2B_Palettes-bd93f9?style=for-the-badge)
@@ -9,119 +9,182 @@ Transform your GitHub profile README with stunning, real-time SVG stat cards! Bu
 
 ---
 
-## 🔒 Access Policy & Whitelist Criteria
+## ✨ What this project does
+
+GitStats Studio is a modern card studio for GitHub profiles. It ships with:
+
+- A live browser UI to generate custom cards
+- 10+ color themes and 6 layout styles
+- SVG-based card generation for README embedding
+- Support for profile stats, streaks, contribution graphs, achievements, tech stack, pinned repos, and top repos
+- Easy self-hosting via Next.js + Vercel
+- Whitelist flow for controlled access
+
+---
+
+## 🔒 Access policy
 
 > [!IMPORTANT]
-> **This service is restricted and NOT open to everyone by default.**
-> Only whitelisted users can generate stat cards using this deployment.
+> This deployment is restricted and is not open to everyone by default.
 
-### How to Get Whitelisted & Use This Service:
+To get access:
 
-To request access to use these stat cards on your GitHub profile:
+1. Star this repository
+2. Open a pull request adding your GitHub username to [USERS.md](./USERS.md)
+3. Wait for approval and merge
 
-1. ⭐ **Star this repository** on GitHub.
-2. 🔀 **Create a Pull Request (PR)** adding your GitHub username to the [`USERS.md`](./USERS.md) file.
-3. ⏳ **Wait for Approval**: Once your Pull Request is reviewed and merged by the repository owner, your card access will be enabled!
-
-> [!NOTE]
-> Pull Requests from accounts that have not starred the repository will be closed automatically.
+Users who have not starred the repository may have their PR closed automatically.
 
 ---
 
-## 🎨 Themes & Layout Styles
+## 🎨 Available themes
 
-### Available Color Themes (`theme` query parameter):
-* `dracula` — Vampire dark slate with neon pink & purple accents
-* `cyberpunk` — Cyber midnight black with hot pink & electric yellow
-* `nord` — Frost arctic slate with icy turquoise
-* `synthwave` — Sunset gradient with neon magenta & sky blue
-* `emerald` — Matrix forest dark with emerald jade glow
-* `sunset` — Twilight rose gold with warm peach accent
-* `tokyonight` — Tokyo navy with violet and cyan highlights
-* `glass` — Frosted dark glass gradient with subtle border glow
-* `light` — Crisp modern light mode design
-* `default` / `dark` — Classic deep slate navy with cyan highlights
+The following themes are supported through the `theme` parameter:
 
-### Available Layout Styles (`style` query parameter):
-* `modern` — Metric card grid with floating stats boxes & vector icons
-* `sleek` — Compact horizontal split layout with pill counters
-* `cyber` — Sci-Fi HUD framing with bracket accents & status indicators
-* `minimal` — Ultra-clean typography-driven minimal design
-* `compact` — Single-line compact ribbon card
-* `classic` — Standard structured grid with accent header bar
+- `default`
+- `dracula`
+- `nord`
+- `cyberpunk`
+- `synthwave`
+- `emerald`
+- `sunset`
+- `tokyonight`
+- `glass`
+- `light`
+
+## 🧩 Available styles
+
+The following layout styles are supported through the `style` parameter:
+
+- `classic`
+- `modern`
+- `sleek`
+- `minimal`
+- `cyber`
+- `compact`
 
 ---
 
-## 📦 API Endpoints & README Usage
+## 📦 API endpoints
 
-### 1. Profile Stats Card
+### Profile stats
 ```md
 ![GitHub Stats](https://your-domain.vercel.app/api/stats?username=YOUR_USERNAME&theme=dracula&style=modern)
 ```
 
-### 2. Top Languages Card
+### Top languages
 ```md
 ![Top Languages](https://your-domain.vercel.app/api/top-langs?username=YOUR_USERNAME&theme=cyberpunk&style=sleek)
 ```
 
-### 3. Contribution Streak Card
+### Contribution streak
 ```md
 ![GitHub Streak](https://your-domain.vercel.app/api/streak?username=YOUR_USERNAME&theme=synthwave&style=classic)
 ```
 
-### 4. Pinned Repository Card
+### Pinned repository
 ```md
 ![Pinned Repo](https://your-domain.vercel.app/api/pin?username=YOUR_USERNAME&repo=YOUR_REPO&theme=emerald&style=modern)
 ```
 
-### 5. Top Repositories Card
+### Top repositories
 ```md
 ![Top Repos](https://your-domain.vercel.app/api/top-repos?username=YOUR_USERNAME&limit=5&theme=sunset&style=classic)
 ```
 
+### Contributions graph
+```md
+![Contributions](https://your-domain.vercel.app/api/contributions?username=YOUR_USERNAME&theme=emerald&style=modern)
+```
+
+### Achievements
+```md
+![Achievements](https://your-domain.vercel.app/api/achievements?username=YOUR_USERNAME&theme=dracula&style=modern)
+```
+
+### Tech stack
+```md
+![Tech Stack](https://your-domain.vercel.app/api/tech-stack?i=react,nextjs,tailwind,nodejs,git,github&theme=cyberpunk&style=sleek)
+```
+
 ---
 
-## ⚙️ Custom Query Parameters
+## ⚙️ Common query parameters
 
-| Parameter | Description | Example Values |
+| Parameter | Description | Example |
 |---|---|---|
-| `username` | **Required**. GitHub username | `alrifatsabbir` |
-| `theme` | Optional color theme | `dracula`, `nord`, `cyberpunk`, `synthwave`, `emerald`, `glass` |
-| `style` | Optional layout style | `modern`, `sleek`, `cyber`, `minimal`, `compact`, `classic` |
-| `hide_border` | Hide outer card border | `true` or `false` |
-| `bg_color` | Custom background Hex color | `bg_color=0d1117` |
-| `accent_color` | Custom accent Hex color | `accent_color=38bdf8` |
+| `username` | GitHub username | `alrifatsabbir` |
+| `theme` | Card color theme | `dracula`, `nord`, `cyberpunk` |
+| `style` | Card layout style | `modern`, `sleek`, `classic` |
+| `hide_border` | Hide outer border | `true` |
+| `animate` | Enable floating pulse animation | `true` |
+| `limit` | Number of repos to show | `5` |
+| `repo` | Repository name for pinned repo | `GitStatsStudio` |
+| `i` | Comma-separated skill list for tech stack cards | `react,nextjs,tailwind,nodejs` |
 
 ---
 
-## 🛠️ Local Development & Self-Hosting
+## 🛠️ Local development
 
-### 1. Run Locally
 ```bash
-# 1. Clone repository & install dependencies
 npm install
-
-# 2. Configure environment variables
-# Copy .env.local and add your GitHub token
-GITHUB_TOKEN=your_personal_access_token
-WHITELIST=alrifatsabbir
-
-# 3. Start development server
+cp .env.local.example .env.local
 npm run dev
 ```
 
-Visit `http://localhost:3000` in your browser to open the interactive **Card Studio Builder**.
+Then open:
 
-### 2. Deploy on Vercel
-1. Fork or push this repository to your GitHub account.
-2. Import the project into **Vercel**.
-3. Set the Environment Variables:
-   - `GITHUB_TOKEN`: GitHub Personal Access Token (*no scopes needed for public data*)
-   - `WHITELIST`: Comma-separated usernames (*optional override*)
-4. Click **Deploy**.
+```bash
+http://localhost:3000
+```
+
+### Required environment variables
+
+```bash
+GITHUB_TOKEN=your_github_token
+WHITELIST=alrifatsabbir
+```
+
+- `GITHUB_TOKEN` is used to query public GitHub data
+- `WHITELIST` can be used to restrict access to specific usernames
 
 ---
 
-## 📝 License & Contributing
+## 🚀 Deploy on Vercel
 
-Contributions are welcome! Please ensure you star the repo before submitting access PRs to `USERS.md`.
+1. Fork or push this repository to GitHub
+2. Import the project in Vercel
+3. Add environment variables:
+   - `GITHUB_TOKEN`
+   - `WHITELIST` (optional)
+4. Deploy the project
+
+---
+
+## 📁 Project structure
+
+```bash
+app/
+  api/          # Card generation endpoints
+  page.js       # Studio builder UI
+assets/
+lib/            # Card and helper logic
+public/         # Static files like favicon/logo
+styles/
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome. Please:
+
+- Keep the project easy to self-host
+- Preserve the card API compatibility
+- Use the whitelist flow when adding access-related changes
+
+---
+
+## 📝 License
+
+This project is distributed under the repository license. See [LICENSE.md](./LICENSE.md) for details.
