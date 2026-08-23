@@ -75,8 +75,8 @@ const ALL_SKILLS = [
 
 const GALLERY_ITEMS = [
   { type: 'achievements', theme: 'dracula', style: 'modern', title: 'Dracula Unlocked Achievements' },
-  { type: 'contributions', theme: 'emerald', style: 'modern', title: 'Emerald Contribution Calendar' },
-  { type: 'tech-stack', theme: 'cyberpunk', style: 'sleek', title: 'Cyberpunk Tech Stack Generator' },
+  { type: 'contributions', theme: 'nord', style: 'modern', title: 'Nord Contribution Calendar' },
+  { type: 'tech-stack', theme: 'cyberpunk', style: 'cyber', title: 'Cyberpunk Tech Stack Generator' },
   { type: 'stats', theme: 'dracula', style: 'modern', title: 'Dracula Profile Stats' },
   { type: 'top-langs', theme: 'cyberpunk', style: 'sleek', title: 'Cyberpunk Sleek Languages' },
   { type: 'streak', theme: 'synthwave', style: 'classic', title: 'Synthwave Flame Streak' },
