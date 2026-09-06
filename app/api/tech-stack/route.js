@@ -1,4 +1,7 @@
+import cardsModule from '../../../lib/cards.js';
 import { fetchAsBase64DataUri, sendSvg, sendErrorSvg } from '../../../lib/helpers.js';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
   const url = new URL(request.url);
@@ -17,12 +20,8 @@ export async function GET(request) {
       })
     );
 
-    const mod = await import('../../../lib/cards.js');
-    const cardsModule = mod.default ?? mod;
     return sendSvg(cardsModule.techStackCard(skillsWithIcons, options));
   } catch (err) {
-    const mod = await import('../../../lib/cards.js');
-    const cardsModule = mod.default ?? mod;
     return sendErrorSvg(cardsModule.errorCard(err.message, 'Tech Stack Error', options));
   }
 }

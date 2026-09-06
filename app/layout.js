@@ -1,27 +1,22 @@
-import '../styles/global.css'
+import '../styles/global.css';
 
 export const metadata = {
-  title: 'GitStats Studio — Beautiful GitHub README Stat Cards & Custom Themes',
-  description: 'Design dynamic, highly customizable GitHub profile README stat cards with Dracula, Cyberpunk, Nord, Emerald themes and responsive SVG layouts.',
+  title: 'GitStats Studio — The Anti-Slop GitHub Profile & README Card Studio',
+  description: 'Craft high-agency, dynamic GitHub profile README stat cards, developer ranks, contribution graphs, tech stacks, and animated typing banners.',
   icons: {
-    icon: '/gitstats.png?v=2',
-    shortcut: '/gitstats.png?v=2',
-    apple: '/gitstats.png?v=2',
+    icon: '/gitstats-logo.svg',
+    shortcut: '/gitstats-logo.svg',
+    apple: '/gitstats-logo.svg',
   },
-}
+};
 
-export default function RootLayout({ children }){
+export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="icon" href="/gitstats.png?v=2" />
-        <link rel="shortcut icon" href="/gitstats.png?v=2" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body>
+    <html lang="en" suppressHydrationWarning className="scroll-smooth">
+      <body suppressHydrationWarning className="min-h-dvh bg-[#f5f4f2] text-[#0a0a0a] antialiased selection:bg-[#ff6b00]/20 selection:text-[#0a0a0a]">
+        <div className="taste-noise-bg" aria-hidden="true" />
         {children}
       </body>
     </html>
-  )
+  );
 }

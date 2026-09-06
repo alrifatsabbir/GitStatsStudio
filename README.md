@@ -1,11 +1,11 @@
 # 📊 GitStats Studio
 
-A self-hosted GitHub profile README card generator built with Next.js. It helps you create elegant, themeable SVG cards for stats, streaks, achievements, contribution graphs, pinned repos, and tech stacks for your profile README.
+A self-hosted GitHub profile README card generator built with Next.js. It helps you create elegant, themeable SVG cards for stats, developer ranks, streaks, coding habits, achievements, contribution graphs, trophies, typing banners, pinned repos, and tech stacks for your profile README.
 
-![GitStats Banner](https://img.shields.io/badge/GitStats-v2.0_Studio-38bdf8?style=for-the-badge&logo=github)
-![Themes](https://img.shields.io/badge/Themes-10%2B_Palettes-bd93f9?style=for-the-badge)
-![Styles](https://img.shields.io/badge/Styles-6_Layouts-ff79c6?style=for-the-badge)
-![Access](https://img.shields.io/badge/Access-Star_%26_PR_Required-10b981?style=for-the-badge)
+![GitStats Banner](https://img.shields.io/badge/GitStats-v3.0_Studio-38bdf8?style=for-the-badge&logo=github)
+![Themes](https://img.shields.io/badge/Themes-24%2B_Palettes-bd93f9?style=for-the-badge)
+![Styles](https://img.shields.io/badge/Styles-7_Layouts-ff79c6?style=for-the-badge)
+![Widgets](https://img.shields.io/badge/Widgets-12_Endpoints-10b981?style=for-the-badge)
 
 ---
 
@@ -13,12 +13,11 @@ A self-hosted GitHub profile README card generator built with Next.js. It helps 
 
 GitStats Studio is a modern card studio for GitHub profiles. It ships with:
 
-- A live browser UI to generate custom cards
-- 10+ color themes and 6 layout styles
-- SVG-based card generation for README embedding
-- Support for profile stats, streaks, contribution graphs, achievements, tech stack, pinned repos, and top repos
-- Easy self-hosting via Next.js + Vercel
-- Whitelist flow for controlled access
+- **Interactive Card Studio & Full README Composer:** Customize individual widgets or compose an entire profile README suite in one click.
+- **12 Dynamic SVG Card Endpoints:** Profile stats, developer ranks, coding habits, trophies, typing banners, streaks, contribution heatmap, tech stack, pinned repo, top repos, achievements.
+- **24+ Curated Themes & Live Custom Color Pickers:** Dracula, Cyberpunk, Nord, Catppuccin Mocha/Latte, One Dark, Rosé Pine, Gruvbox, Moonlight, Aurora, Matrix, and more.
+- **Direct Asset Export:** One-click SVG and @2x Retina PNG download via client-side canvas rasterization.
+- **Multi-PAT Token Load Balancing:** Automatic token rotation for high rate-limit resilience.
 
 ---
 
@@ -33,78 +32,80 @@ To get access:
 2. Open a pull request adding your GitHub username to [USERS.md](./USERS.md)
 3. Wait for approval and merge
 
-Users who have not starred the repository may have their PR closed automatically.
-
 ---
 
 ## 🎨 Available themes
 
-The following themes are supported through the `theme` parameter:
+The following 24+ themes are supported through the `theme` parameter:
 
-- `default`
-- `dracula`
-- `nord`
-- `cyberpunk`
-- `synthwave`
-- `emerald`
-- `sunset`
-- `tokyonight`
-- `glass`
-- `light`
+`default`, `dracula`, `nord`, `cyberpunk`, `synthwave`, `emerald`, `sunset`, `tokyonight`, `glass`, `light`, `catppuccin-mocha`, `catppuccin-latte`, `one-dark`, `rose-pine`, `gruvbox-dark`, `moonlight`, `hyper-neon`, `midnight-blue`, `aurora`, `matrix-green`, `blood-orange`, `cobalt`, `solarized-dark`, `monokai`.
 
 ## 🧩 Available styles
 
-The following layout styles are supported through the `style` parameter:
-
-- `classic`
-- `modern`
-- `sleek`
-- `minimal`
-- `cyber`
-- `compact`
+`modern`, `sleek`, `cyber`, `classic`, `minimal`, `compact`.
 
 ---
 
 ## 📦 API endpoints
 
-### Profile stats
+### 1. Developer Rank & Score
+```md
+![Developer Rank](https://your-domain.vercel.app/api/rank?username=YOUR_USERNAME&theme=dracula&style=modern)
+```
+
+### 2. Profile stats
 ```md
 ![GitHub Stats](https://your-domain.vercel.app/api/stats?username=YOUR_USERNAME&theme=dracula&style=modern)
 ```
 
-### Top languages
+### 3. Diurnal Coding Habits
+```md
+![Coding Habits](https://your-domain.vercel.app/api/habits?username=YOUR_USERNAME&theme=tokyonight&style=modern)
+```
+
+### 4. Milestone Trophies
+```md
+![Trophies](https://your-domain.vercel.app/api/trophies?username=YOUR_USERNAME&theme=gruvbox-dark&style=modern)
+```
+
+### 5. Animated Typing Banner
+```md
+![Typing Banner](https://your-domain.vercel.app/api/typing?lines=Building+Next-Gen+Apps;Open+Source+Builder&theme=matrix-green)
+```
+
+### 6. Top languages
 ```md
 ![Top Languages](https://your-domain.vercel.app/api/top-langs?username=YOUR_USERNAME&theme=cyberpunk&style=sleek)
 ```
 
-### Contribution streak
+### 7. Contribution streak
 ```md
 ![GitHub Streak](https://your-domain.vercel.app/api/streak?username=YOUR_USERNAME&theme=synthwave&style=classic)
 ```
 
-### Pinned repository
+### 8. Pinned repository
 ```md
 ![Pinned Repo](https://your-domain.vercel.app/api/pin?username=YOUR_USERNAME&repo=YOUR_REPO&theme=emerald&style=modern)
 ```
 
-### Top repositories
+### 9. Top repositories
 ```md
 ![Top Repos](https://your-domain.vercel.app/api/top-repos?username=YOUR_USERNAME&limit=5&theme=sunset&style=classic)
 ```
 
-### Contributions graph
+### 10. Contributions graph
 ```md
 ![Contributions](https://your-domain.vercel.app/api/contributions?username=YOUR_USERNAME&theme=emerald&style=modern)
 ```
 
-### Achievements
+### 11. Achievements
 ```md
 ![Achievements](https://your-domain.vercel.app/api/achievements?username=YOUR_USERNAME&theme=dracula&style=modern)
 ```
 
-### Tech stack
+### 12. Tech stack
 ```md
-![Tech Stack](https://your-domain.vercel.app/api/tech-stack?i=react,nextjs,tailwind,nodejs,git,github&theme=cyberpunk&style=sleek)
+![Tech Stack](https://your-domain.vercel.app/api/tech-stack?i=react,next,tailwind,nodejs,git,github,docker&theme=catppuccin-mocha&style=sleek)
 ```
 
 ---
