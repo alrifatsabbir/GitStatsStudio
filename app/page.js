@@ -167,12 +167,24 @@ export default function Home() {
   const [animate, setAnimate] = useState(true);
   const [stageBackdrop, setStageBackdrop] = useState('dark'); // 'dark' | 'light' | 'grid' | 'checker'
 
+  // Sizing & Responsiveness state
+  const [customWidth, setCustomWidth] = useState('');
+  const [customHeight, setCustomHeight] = useState('');
+  const [cardScale, setCardScale] = useState(1);
+  const [isResponsive, setIsResponsive] = useState(false);
+  const [borderRadius, setBorderRadius] = useState(16);
+  const [previewViewport, setPreviewViewport] = useState('full'); // 'full' | 'tablet' | 'mobile'
+
+  // Dedicated Card Options
   // Dedicated Card Options
   const [utcOffset, setUtcOffset] = useState(6);
   const [langLayout, setLangLayout] = useState('compact');
   const [hideLangs, setHideLangs] = useState('');
   const [repoSort, setRepoSort] = useState('stars');
   const [trophyColumns, setTrophyColumns] = useState(6);
+  const [techCols, setTechCols] = useState('auto');
+  const [achievementsLimit, setAchievementsLimit] = useState(0);
+  const [achievementsCols, setAchievementsCols] = useState(4);
 
   // Tech stack state
   const [selectedSkills, setSelectedSkills] = useState([
@@ -263,6 +275,14 @@ export default function Home() {
       hideLangs: hideLangs,
       repoSort: repoSort,
       trophyColumns: trophyColumns,
+      customWidth: customWidth,
+      customHeight: customHeight,
+      cardScale: cardScale,
+      isResponsive: isResponsive,
+      borderRadius: borderRadius,
+      techCols: techCols,
+      achievementsLimit: achievementsLimit,
+      achievementsCols: achievementsCols,
       ...overrides,
     };
 
@@ -286,6 +306,23 @@ export default function Home() {
     }
     if (opts.animate) {
       params.set('animate', 'true');
+    }
+
+    // Dimension & Responsive options
+    if (opts.customWidth) {
+      params.set('width', String(opts.customWidth));
+    }
+    if (opts.customHeight) {
+      params.set('height', String(opts.customHeight));
+    }
+    if (opts.cardScale && Number(opts.cardScale) !== 1) {
+      params.set('scale', String(opts.cardScale));
+    }
+    if (opts.isResponsive) {
+      params.set('responsive', 'true');
+    }
+    if (opts.borderRadius !== undefined && opts.borderRadius !== null && Number(opts.borderRadius) !== 16) {
+      params.set('border_radius', String(opts.borderRadius));
     }
 
     // Context-specific options
@@ -312,6 +349,17 @@ export default function Home() {
     }
     if (opts.type === 'tech-stack') {
       params.set('i', (opts.skills || []).join(','));
+      if (opts.techCols && opts.techCols !== 'auto') {
+        params.set('per_line', String(opts.techCols));
+      }
+    }
+    if (opts.type === 'achievements') {
+      if (opts.achievementsLimit && Number(opts.achievementsLimit) > 0) {
+        params.set('limit', String(opts.achievementsLimit));
+      }
+      if (opts.achievementsCols && Number(opts.achievementsCols) !== 4) {
+        params.set('cols', String(opts.achievementsCols));
+      }
     }
 
     if (opts.useCustom) {
@@ -325,7 +373,7 @@ export default function Home() {
   };
 
   const currentUrl = buildCardUrl();
-  const previewKey = `${cardType}-${theme}-${style}-${limit}-${hideBorder}-${animate}-${selectedSkills.join(',')}-${username}-${repo}-${fontFamily}-${useCustomColors ? customBg + customTitle + customText + customAccent : ''}-${utcOffset}-${langLayout}-${hideLangs}-${repoSort}-${trophyColumns}`;
+  const previewKey = `${cardType}-${theme}-${style}-${limit}-${hideBorder}-${animate}-${selectedSkills.join(',')}-${username}-${repo}-${fontFamily}-${useCustomColors ? customBg + customTitle + customText + customAccent : ''}-${utcOffset}-${langLayout}-${hideLangs}-${repoSort}-${trophyColumns}-${typingLines}-${customWidth}-${customHeight}-${cardScale}-${isResponsive}-${borderRadius}-${previewViewport}-${techCols}-${achievementsLimit}-${achievementsCols}`;
 
   const getExportCode = () => {
     const baseOrigin = origin || 'http://localhost:3000';
@@ -834,11 +882,17 @@ export default function Home() {
                   {/* 6. TYPING BANNER CONTROLS */}
                   {cardType === 'typing' && (
                     <div className="flex flex-col gap-2">
-                      <label className="text-xs font-semibold text-neutral-700">
-                        Typewriter Banner Phrases (Semicolon Separated):
-                      </label>
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-semibold text-neutral-700">
+                          Terminal Phrases (One per line or semicolon-separated):
+                        </label>
+                        <span className="font-mono text-[11px] font-bold text-[#ff6b00]">
+                          {typingLines.split(/[;\n\r]+/).filter(Boolean).length} lines
+                        </span>
+                      </div>
                       <textarea
                         rows={3}
+                        placeholder="Building Next-Gen Web Experiences&#10;Full-Stack Engineer & Designer&#10;Open Source Builder"
                         className="taste-input font-mono text-xs"
                         value={typingLines}
                         onChange={(e) => setTypingLines(e.target.value)}
@@ -848,14 +902,21 @@ export default function Home() {
                         <button
                           type="button"
                           className="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-neutral-700 border border-neutral-200 hover:bg-neutral-100"
-                          onClick={() => setTypingLines('Full-Stack Engineer;Open Source Builder;Next.js & TypeScript Artisan')}
+                          onClick={() => setTypingLines('Building Next-Gen Web Experiences;Full-Stack Engineer & Designer;Open Source Builder')}
                         >
-                          Full-Stack
+                          3-Line Builder
                         </button>
                         <button
                           type="button"
                           className="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-neutral-700 border border-neutral-200 hover:bg-neutral-100"
-                          onClick={() => setTypingLines('AI & Data Scientist;PyTorch & Python Explorer;Machine Learning Researcher')}
+                          onClick={() => setTypingLines('Full-Stack Engineer;TypeScript & React Artisan;Go & Rust Explorer;Open Source Contributor')}
+                        >
+                          4-Line Polyglot
+                        </button>
+                        <button
+                          type="button"
+                          className="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-neutral-700 border border-neutral-200 hover:bg-neutral-100"
+                          onClick={() => setTypingLines('AI & Data Scientist;PyTorch & Python Researcher;Large Language Models & Agents')}
                         >
                           AI Scientist
                         </button>
@@ -873,10 +934,78 @@ export default function Home() {
                         <button
                           type="button"
                           className="text-[11px] font-semibold text-[#ff6b00] hover:underline"
-                          onClick={() => setSelectedSkills(['js', 'ts', 'react', 'next', 'tailwind', 'nodejs', 'git', 'github', 'vscode', 'docker'])}
+                          onClick={() => setSelectedSkills(['c', 'cpp', 'js', 'ts', 'py', 'rust', 'react', 'next', 'tailwind', 'nodejs', 'git', 'github', 'vscode', 'vercel'])}
                         >
                           Reset Defaults
                         </button>
+                      </div>
+
+                      {/* Icons per row / Line Wrap Control */}
+                      <div>
+                        <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-neutral-700">
+                          <span>Items Per Row (Auto-Wrapping):</span>
+                          <span className="font-mono text-[#ff6b00] font-bold">
+                            {techCols === 'auto' ? 'Auto Adaptive' : `${techCols} per line`}
+                          </span>
+                        </div>
+                        <div className="flex gap-1.5">
+                          {['auto', '4', '5', '6', '7', '8', '10'].map((val) => (
+                            <button
+                              key={val}
+                              type="button"
+                              className={`flex-1 rounded-lg border py-1 text-[11px] font-bold transition-all ${
+                                techCols === val
+                                  ? 'bg-[#0a0a0a] text-white border-black shadow-sm'
+                                  : 'bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100'
+                              }`}
+                              onClick={() => setTechCols(val)}
+                            >
+                              {val === 'auto' ? 'Auto' : val}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Quick Tech Bundles */}
+                      <div className="flex flex-col gap-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Quick Tech Bundles:</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            className="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-neutral-700 border border-neutral-200 hover:bg-neutral-100"
+                            onClick={() => setSelectedSkills(['js', 'ts', 'react', 'next', 'tailwind', 'nodejs', 'postgres', 'docker', 'git', 'github', 'vscode', 'vercel'])}
+                          >
+                            ⚡ Full-Stack
+                          </button>
+                          <button
+                            type="button"
+                            className="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-neutral-700 border border-neutral-200 hover:bg-neutral-100"
+                            onClick={() => setSelectedSkills(['html', 'css', 'js', 'ts', 'react', 'next', 'vue', 'tailwind', 'figma', 'vite'])}
+                          >
+                            🎨 Frontend
+                          </button>
+                          <button
+                            type="button"
+                            className="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-neutral-700 border border-neutral-200 hover:bg-neutral-100"
+                            onClick={() => setSelectedSkills(['nodejs', 'express', 'nestjs', 'python', 'fastapi', 'django', 'go', 'postgres', 'redis', 'docker'])}
+                          >
+                            🚀 Backend
+                          </button>
+                          <button
+                            type="button"
+                            className="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-neutral-700 border border-neutral-200 hover:bg-neutral-100"
+                            onClick={() => setSelectedSkills(['docker', 'kubernetes', 'aws', 'gcp', 'linux', 'nginx', 'git', 'github', 'cloudflare', 'vercel'])}
+                          >
+                            ☁️ DevOps
+                          </button>
+                          <button
+                            type="button"
+                            className="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-neutral-700 border border-neutral-200 hover:bg-neutral-100"
+                            onClick={() => setSelectedSkills(['python', 'pytorch', 'tensorflow', 'postgres', 'docker', 'git', 'linux'])}
+                          >
+                            🤖 AI & ML
+                          </button>
+                        </div>
                       </div>
 
                       {/* Filter category pills */}
@@ -922,8 +1051,69 @@ export default function Home() {
                     </div>
                   )}
 
+                  {/* 8. ACHIEVEMENTS CONTROLS */}
+                  {cardType === 'achievements' && (
+                    <div className="flex flex-col gap-3">
+                      <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 p-2.5 text-xs text-amber-900 leading-relaxed">
+                        <span className="font-bold">🎖️ Real GitHub Multi-Tier Achievements:</span>
+                        <div className="mt-1 text-[11px] text-amber-800">
+                          Automatically extracts your real GitHub badges with their exact unlocked stage tiers (e.g. <span className="font-bold text-amber-900">Gold x4</span>, <span className="font-bold text-slate-700">Silver x3</span>, <span className="font-bold text-amber-700">Bronze x2</span>, or Base Tier).
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-neutral-700">
+                          <span>Max Badges Displayed:</span>
+                          <span className="font-mono text-[#ff6b00] font-bold">
+                            {achievementsLimit === 0 ? 'All Unlocked' : `${achievementsLimit} badges`}
+                          </span>
+                        </div>
+                        <div className="flex gap-1.5">
+                          {[
+                            { val: 0, label: 'All' },
+                            { val: 4, label: '4 (Compact)' },
+                            { val: 6, label: '6' },
+                            { val: 8, label: '8' },
+                            { val: 12, label: '12' },
+                          ].map((item) => (
+                            <button
+                              key={item.val}
+                              type="button"
+                              className={`flex-1 rounded-lg border py-1 text-xs font-bold transition-all ${
+                                achievementsLimit === item.val
+                                  ? 'bg-[#0a0a0a] text-white border-black shadow-sm'
+                                  : 'bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100'
+                              }`}
+                              onClick={() => setAchievementsLimit(item.val)}
+                            >
+                              {item.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="mb-1 block text-xs font-semibold text-neutral-700">Grid Columns:</label>
+                        <div className="flex gap-2">
+                          {[3, 4, 5].map((cols) => (
+                            <button
+                              key={cols}
+                              type="button"
+                              className={`flex-1 rounded-lg border py-1.5 text-xs font-bold transition-all ${
+                                achievementsCols === cols ? 'bg-[#0a0a0a] text-white border-black' : 'bg-white text-neutral-700 border-neutral-200'
+                              }`}
+                              onClick={() => setAchievementsCols(cols)}
+                            >
+                              {cols} Columns
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   {/* DEFAULT STATS/RANK/STREAK/CONTRIBS HELPER */}
-                  {['stats', 'rank', 'streak', 'contributions', 'achievements'].includes(cardType) && (
+                  {['stats', 'rank', 'streak', 'contributions'].includes(cardType) && (
                     <div className="text-xs text-neutral-600 leading-relaxed">
                       💡 Real-time SVG computed directly from GitHub public profile and authenticated commit caches.
                     </div>
@@ -1034,6 +1224,125 @@ export default function Home() {
                   )}
                 </div>
 
+                {/* SIZING, SCALE & RESPONSIVENESS CONTROLS */}
+                <div className="rounded-2xl border border-neutral-200/80 bg-neutral-50/70 p-4">
+                  <div className="mb-3 flex items-center justify-between border-b border-neutral-200/60 pb-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-700">
+                      📐 Sizing & Responsiveness
+                    </span>
+                    <button
+                      type="button"
+                      className="text-[10px] font-bold text-[#ff6b00] hover:underline"
+                      onClick={() => {
+                        setCustomWidth('');
+                        setCustomHeight('');
+                        setCardScale(1);
+                        setIsResponsive(false);
+                        setBorderRadius(16);
+                      }}
+                    >
+                      Reset Auto
+                    </button>
+                  </div>
+
+                  <div className="flex flex-col gap-3">
+                    {/* Responsive Toggle */}
+                    <label className="flex cursor-pointer items-center justify-between rounded-xl border border-neutral-200/80 bg-white p-2.5 transition-colors hover:bg-neutral-50">
+                      <div className="flex flex-col">
+                        <span className="text-xs font-semibold text-neutral-800">Fluid 100% Responsive</span>
+                        <span className="text-[10px] text-neutral-500">Auto-scales to parent container width</span>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={isResponsive}
+                        onChange={(e) => setIsResponsive(e.target.checked)}
+                        className="h-4 w-4 rounded accent-[#ff6b00]"
+                      />
+                    </label>
+
+                    {/* Scale Multiplier */}
+                    <div>
+                      <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-neutral-700">
+                        <span>Card Scale Factor:</span>
+                        <span className="font-mono text-[#ff6b00] font-bold">{(cardScale * 100).toFixed(0)}% ({cardScale}x)</span>
+                      </div>
+                      <div className="flex gap-1">
+                        {[0.8, 0.9, 1.0, 1.15, 1.25, 1.5].map((s) => (
+                          <button
+                            key={s}
+                            type="button"
+                            className={`flex-1 rounded-lg border py-1 text-[11px] font-bold transition-all ${
+                              cardScale === s ? 'bg-[#0a0a0a] text-white border-black' : 'bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100'
+                            }`}
+                            onClick={() => setCardScale(s)}
+                          >
+                            {s * 100}%
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Custom Width & Height (px) */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="mb-1 block text-[11px] font-semibold text-neutral-600">
+                          Custom Width (px):
+                        </label>
+                        <input
+                          type="number"
+                          placeholder="e.g. 520 (Auto)"
+                          className="taste-input py-1.5 text-xs font-mono"
+                          value={customWidth}
+                          onChange={(e) => setCustomWidth(e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block text-[11px] font-semibold text-neutral-600">
+                          Custom Height (px):
+                        </label>
+                        <input
+                          type="number"
+                          placeholder="e.g. 220 (Auto)"
+                          className="taste-input py-1.5 text-xs font-mono"
+                          value={customHeight}
+                          onChange={(e) => setCustomHeight(e.target.value)}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Border Radius */}
+                    <div>
+                      <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-neutral-700">
+                        <span>Corner Radius:</span>
+                        <span className="font-mono text-[#ff6b00] font-bold">{borderRadius}px</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="range"
+                          min="0"
+                          max="32"
+                          step="2"
+                          value={borderRadius}
+                          onChange={(e) => setBorderRadius(parseInt(e.target.value, 10))}
+                          className="w-full accent-[#ff6b00]"
+                        />
+                        <div className="flex gap-1">
+                          {[0, 8, 16, 24].map((r) => (
+                            <button
+                              key={r}
+                              type="button"
+                              className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${borderRadius === r ? 'bg-[#0a0a0a] text-white border-black' : 'bg-white text-neutral-600 border-neutral-200'}`}
+                              onClick={() => setBorderRadius(r)}
+                            >
+                              {r}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 {/* LAYOUT STYLE & FONT */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
@@ -1098,7 +1407,7 @@ export default function Home() {
             <div className="flex-1 min-w-0 w-full flex flex-col gap-6">
               {/* LIVE PREVIEW BOX */}
               <div className="taste-card flex flex-col justify-between gap-5">
-                <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-3">
                   <div className="flex items-center gap-2">
                     <span className="relative flex h-2.5 w-2.5">
                       <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400" />
@@ -1107,32 +1416,62 @@ export default function Home() {
                     <h3 className="text-sm font-bold text-neutral-900 sm:text-base">Live SVG Card Stage</h3>
                   </div>
 
-                  {/* Stage backdrop switcher */}
-                  <div className="flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-100 p-1">
-                    <button
-                      type="button"
-                      title="Obsidian Stage"
-                      className={`h-5 w-5 rounded-full text-[10px] flex items-center justify-center font-bold ${stageBackdrop === 'dark' ? 'bg-[#0a0a0a] text-white' : 'text-neutral-600'}`}
-                      onClick={() => setStageBackdrop('dark')}
-                    >
-                      🌑
-                    </button>
-                    <button
-                      type="button"
-                      title="Light Stage"
-                      className={`h-5 w-5 rounded-full text-[10px] flex items-center justify-center font-bold ${stageBackdrop === 'light' ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-600'}`}
-                      onClick={() => setStageBackdrop('light')}
-                    >
-                      ☀️
-                    </button>
-                    <button
-                      type="button"
-                      title="Grid Stage"
-                      className={`h-5 w-5 rounded-full text-[10px] flex items-center justify-center font-bold ${stageBackdrop === 'grid' ? 'bg-[#0a0a0a] text-[#ff6b00]' : 'text-neutral-600'}`}
-                      onClick={() => setStageBackdrop('grid')}
-                    >
-                      ▦
-                    </button>
+                  <div className="flex items-center gap-2">
+                    {/* Viewport simulation */}
+                    <div className="hidden sm:flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-100 p-1">
+                      <button
+                        type="button"
+                        title="Full Stage Viewport"
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold transition-all ${previewViewport === 'full' ? 'bg-[#0a0a0a] text-white shadow-xs' : 'text-neutral-600 hover:text-neutral-900'}`}
+                        onClick={() => setPreviewViewport('full')}
+                      >
+                        🖥️ Full
+                      </button>
+                      <button
+                        type="button"
+                        title="Tablet 600px Viewport"
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold transition-all ${previewViewport === 'tablet' ? 'bg-[#0a0a0a] text-white shadow-xs' : 'text-neutral-600 hover:text-neutral-900'}`}
+                        onClick={() => setPreviewViewport('tablet')}
+                      >
+                        📱 Tablet
+                      </button>
+                      <button
+                        type="button"
+                        title="Mobile 360px Viewport"
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold transition-all ${previewViewport === 'mobile' ? 'bg-[#0a0a0a] text-white shadow-xs' : 'text-neutral-600 hover:text-neutral-900'}`}
+                        onClick={() => setPreviewViewport('mobile')}
+                      >
+                        📱 Mobile
+                      </button>
+                    </div>
+
+                    {/* Stage backdrop switcher */}
+                    <div className="flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-100 p-1">
+                      <button
+                        type="button"
+                        title="Obsidian Stage"
+                        className={`h-5 w-5 rounded-full text-[10px] flex items-center justify-center font-bold ${stageBackdrop === 'dark' ? 'bg-[#0a0a0a] text-white' : 'text-neutral-600'}`}
+                        onClick={() => setStageBackdrop('dark')}
+                      >
+                        🌑
+                      </button>
+                      <button
+                        type="button"
+                        title="Light Stage"
+                        className={`h-5 w-5 rounded-full text-[10px] flex items-center justify-center font-bold ${stageBackdrop === 'light' ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-600'}`}
+                        onClick={() => setStageBackdrop('light')}
+                      >
+                        ☀️
+                      </button>
+                      <button
+                        type="button"
+                        title="Grid Stage"
+                        className={`h-5 w-5 rounded-full text-[10px] flex items-center justify-center font-bold ${stageBackdrop === 'grid' ? 'bg-[#0a0a0a] text-[#ff6b00]' : 'text-neutral-600'}`}
+                        onClick={() => setStageBackdrop('grid')}
+                      >
+                        ▦
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -1155,13 +1494,23 @@ export default function Home() {
                       backgroundSize: stageBackdrop === 'grid' ? '24px 24px' : '16px 16px',
                     }}
                   />
-                  <img
-                    src={currentUrl}
-                    alt="Card Preview"
-                    key={previewKey}
-                    onLoad={() => setImgLoaded(true)}
-                    className="relative z-10 max-h-[380px] w-auto max-w-full rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.01]"
-                  />
+                  <div
+                    className={`transition-all duration-300 flex items-center justify-center ${
+                      previewViewport === 'mobile'
+                        ? 'w-full max-w-[360px] mx-auto border-x-2 border-dashed border-amber-500/50 py-2'
+                        : previewViewport === 'tablet'
+                        ? 'w-full max-w-[600px] mx-auto border-x-2 border-dashed border-sky-500/50 py-2'
+                        : 'w-full'
+                    }`}
+                  >
+                    <img
+                      src={currentUrl}
+                      alt="Card Preview"
+                      key={previewKey}
+                      onLoad={() => setImgLoaded(true)}
+                      className="relative z-10 w-auto max-w-full rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.01]"
+                    />
+                  </div>
                 </div>
 
                 {/* DOWNLOAD ACTIONS */}
@@ -1184,7 +1533,7 @@ export default function Home() {
                     </button>
                   </div>
                   <span className="text-[11px] font-mono font-medium text-neutral-500">
-                    {theme.toUpperCase()} • {style.toUpperCase()}
+                    {theme.toUpperCase()} • {style.toUpperCase()} • {isResponsive ? 'RESPONSIVE 100%' : (customWidth ? customWidth + 'W' : 'AUTO') + ' × ' + (customHeight ? customHeight + 'H' : 'AUTO')} ({cardScale}x)
                   </span>
                 </div>
               </div>
@@ -1352,42 +1701,42 @@ export default function Home() {
               <tbody className="divide-y divide-neutral-200 text-neutral-800 font-sans">
                 <tr className="hover:bg-neutral-50/50">
                   <td className="py-3 px-4 font-mono font-bold text-[#ff6b00]">/api/stats</td>
-                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, style, animate</td>
+                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, style, animate, width, scale, responsive</td>
                   <td className="py-3 px-4">Total stars, commits, pull requests, issues, and followers.</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50">
                   <td className="py-3 px-4 font-mono font-bold text-[#ff6b00]">/api/rank</td>
-                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, style, animate</td>
+                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, style, animate, width, scale, responsive</td>
                   <td className="py-3 px-4">Weighted developer grade ring (S+ to C) with composite score.</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50">
                   <td className="py-3 px-4 font-mono font-bold text-[#ff6b00]">/api/habits</td>
-                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, utc_offset, animate</td>
-                  <td className="py-3 px-4">Diurnal commit hours (Morning, Afternoon, Evening, Night Owl).</td>
+                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, utc_offset, width, scale, responsive</td>
+                  <td className="py-3 px-4">Diurnal commit hours (Morning, Afternoon, Evening, Night Owl) with timezone offset.</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50">
                   <td className="py-3 px-4 font-mono font-bold text-[#ff6b00]">/api/streak</td>
-                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, style, animate</td>
+                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, style, border_radius, responsive</td>
                   <td className="py-3 px-4">Current streak, longest streak, and total contributions over time.</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50">
                   <td className="py-3 px-4 font-mono font-bold text-[#ff6b00]">/api/top-langs</td>
-                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, style, limit, hide</td>
-                  <td className="py-3 px-4">Most used languages with percentage progress indicators.</td>
+                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, style, limit, hide, layout</td>
+                  <td className="py-3 px-4">Most used languages with percentage progress indicators and exclude filters.</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50">
                   <td className="py-3 px-4 font-mono font-bold text-[#ff6b00]">/api/tech-stack</td>
-                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">i (comma-separated), theme, style, animate</td>
-                  <td className="py-3 px-4">Professional tech badges with vector icons (e.g. <code>i=react,ts,py,rust</code>).</td>
+                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">i (comma-separated), per_line, style, theme</td>
+                  <td className="py-3 px-4">Auto-wrapping skill badges with high-res vector icons (e.g. <code>i=react,ts,py&per_line=6</code>).</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50">
                   <td className="py-3 px-4 font-mono font-bold text-[#ff6b00]">/api/typing</td>
                   <td className="py-3 px-4 font-mono text-xs text-neutral-600">lines (semicolon-separated), theme, font_family</td>
-                  <td className="py-3 px-4">macOS Terminal window with animated typewriter text header.</td>
+                  <td className="py-3 px-4">macOS Terminal window with animated multi-line typewriter text header.</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50">
                   <td className="py-3 px-4 font-mono font-bold text-[#ff6b00]">/api/contributions</td>
-                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, animate</td>
+                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, animate, responsive</td>
                   <td className="py-3 px-4">Full 52-week contribution heatmap calendar card.</td>
                 </tr>
                 <tr className="hover:bg-neutral-50/50">
@@ -1407,33 +1756,65 @@ export default function Home() {
                 </tr>
                 <tr className="hover:bg-neutral-50/50">
                   <td className="py-3 px-4 font-mono font-bold text-[#ff6b00]">/api/achievements</td>
-                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, style, animate</td>
-                  <td className="py-3 px-4">GitHub profile badges (Quickdraw, Pull Shark, Pair Extraordinaire).</td>
+                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">username, theme, limit, cols, responsive</td>
+                  <td className="py-3 px-4">Real GitHub multi-tier badges with unlocked stage tiers (Gold x4, Silver x3, Bronze x2).</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          {/* Global Parameters Box */}
+          {/* Sizing & Responsiveness Box */}
           <div className="rounded-xl border border-neutral-200/80 bg-neutral-50/60 p-4">
-            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-neutral-700">🎨 Global Customization Parameters</h3>
-            <p className="mb-3 text-xs text-neutral-600">These parameters apply to any card endpoint for full color and typography control:</p>
+            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-neutral-700">📐 Sizing, Scaling & Responsiveness</h3>
+            <p className="mb-3 text-xs text-neutral-600">All 12 card endpoints support fluid mobile scaling and exact custom dimensions:</p>
+            <div className="grid grid-cols-1 gap-2 text-xs font-mono text-neutral-700 sm:grid-cols-2 md:grid-cols-3">
+              <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
+                <span className="font-bold text-[#ff6b00]">responsive=true</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Fluid 100% width auto-scaling for mobile viewports</span>
+              </div>
+              <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
+                <span className="font-bold text-[#ff6b00]">width=600 / height=240</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Custom SVG width & height in pixels</span>
+              </div>
+              <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
+                <span className="font-bold text-[#ff6b00]">scale=1.25</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Uniform multiplier scale factor (0.5 to 2.5)</span>
+              </div>
+              <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
+                <span className="font-bold text-[#ff6b00]">border_radius=20</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Corner radius in pixels (0 for sharp, 32 for pill)</span>
+              </div>
+              <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
+                <span className="font-bold text-[#ff6b00]">per_line=6</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Items per row with auto-wrapping for tech stack</span>
+              </div>
+              <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
+                <span className="font-bold text-[#ff6b00]">cols=4 / limit=8</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Columns and badge limit for achievements</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Global Color Parameters Box */}
+          <div className="rounded-xl border border-neutral-200/80 bg-neutral-50/60 p-4">
+            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-neutral-700">🎨 Global Color & Typography Customization</h3>
+            <p className="mb-3 text-xs text-neutral-600">Override theme palettes directly with any HEX colors:</p>
             <div className="grid grid-cols-1 gap-2 text-xs font-mono text-neutral-700 sm:grid-cols-2 md:grid-cols-3">
               <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
                 <span className="font-bold text-[#ff6b00]">bg_color=HEX</span>
-                <span className="block text-[11px] font-sans text-neutral-500">Custom background or gradient stop</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Custom background or gradient stop (e.g. 0f172a)</span>
               </div>
               <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
                 <span className="font-bold text-[#ff6b00]">title_color=HEX</span>
-                <span className="block text-[11px] font-sans text-neutral-500">Header title text color</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Header title text color (e.g. 38bdf8)</span>
               </div>
               <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
                 <span className="font-bold text-[#ff6b00]">text_color=HEX</span>
-                <span className="block text-[11px] font-sans text-neutral-500">Body metric text color</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Body metric text color (e.g. f8fafc)</span>
               </div>
               <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
                 <span className="font-bold text-[#ff6b00]">accent_color=HEX</span>
-                <span className="block text-[11px] font-sans text-neutral-500">Icons and highlight color</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Icons and highlight color (e.g. 818cf8)</span>
               </div>
               <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
                 <span className="font-bold text-[#ff6b00]">hide_border=true</span>
@@ -1441,7 +1822,7 @@ export default function Home() {
               </div>
               <div className="rounded-lg border border-neutral-200 bg-white p-2.5">
                 <span className="font-bold text-[#ff6b00]">font_family=Inter</span>
-                <span className="block text-[11px] font-sans text-neutral-500">Inter, Outfit, Roboto, JetBrains Mono</span>
+                <span className="block text-[11px] font-sans text-neutral-500">Inter, Outfit, Roboto, JetBrains Mono, Fira Code</span>
               </div>
             </div>
           </div>

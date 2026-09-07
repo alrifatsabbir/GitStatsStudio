@@ -9,7 +9,10 @@ export async function GET(request) {
 
   try {
     const rawLines = url.searchParams.get('lines') || 'Building Next-Gen Web Experiences;Full-Stack Engineer & Designer;Open Source Builder';
-    const lines = rawLines.split(';').map((s) => s.trim()).filter(Boolean);
+    const lines = rawLines
+      .split(/[;\n\r]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
 
     return sendSvg(cardsModule.typingCard(lines, options));
   } catch (err) {
